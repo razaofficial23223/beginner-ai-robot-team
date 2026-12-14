@@ -9,3 +9,8 @@ openai
 streamlit
 matplotlib
 gTTS
+
+streamlit
+gTTS
+matplotlib
+streamlit-mic-recorder
