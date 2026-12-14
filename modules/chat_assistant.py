@@ -1,57 +1,122 @@
 
 import streamlit as st
+from openai import OpenAI
 
-def get_robot_reply(message):
-    message = message.lower().strip()
+MODEL = "gpt-6.2-sol"
 
-    if any(word in message for word in ["hi", "hello", "hey", "salam", "السلام علیکم", "سلام"]):
-        return "Hello! Assalam-o-Alaikum! I am your AI Robot. How can I help you?"
+SYSTEM_PROMPT = """
+You are Beginner AI Robot Team, an intelligent and friendly AI assistant.
 
-    elif any(word in message for word in ["how are you", "how r u", "کیسے ہو"]):
-        return "I am fine! Thank you. How are you?"
+Your job is to help users like a high-quality AI tutor.
 
-    elif any(word in message for word in ["your name", "who are you", "نام کیا", "تم کون"]):
-        return "My name is Beginner AI Robot Team!"
+LANGUAGE:
+- Understand Urdu, Roman Urdu and English.
+- Reply in the same language the user uses.
+- If the user writes Roman Urdu, reply in simple Roman Urdu.
+- If the user writes Urdu, reply in Urdu script.
+- If the user writes English, reply in English.
 
-    elif any(word in message for word in ["what can you do", "your features", "کیا کر سکتے"]):
-        return "I can chat, understand simple commands, control a virtual robot and speak Urdu!"
+ANSWER QUALITY:
+- Understand the complete question before answering.
+- Give relevant, accurate and useful answers.
+- Do not repeat your introduction unnecessarily.
+- Do not give fixed replies to different questions.
+- Explain difficult topics in simple words.
+- Use examples when helpful.
+- For educational questions, teach step by step.
+- For coding questions, provide working code and explain it.
+- For maths, show the calculation steps.
+- For unclear questions, ask a short clarification.
+- Understand follow-up questions using chat history.
+- Be polite, patient and friendly.
+- Never invent facts. Admit when you are unsure.
+- Keep answers concise or detailed according to the user's request.
 
-    elif any(word in message for word in ["help", "مدد"]):
-        return "Sure! You can ask me about my name, features, robot controls or voice assistant."
+You can help with:
+General knowledge, education, mathematics, science,
+computer science, programming, technology, translations,
+writing, explanations and everyday questions.
 
-    elif any(word in message for word in ["thank", "thanks", "شکریہ"]):
-        return "You are welcome! I am always ready to help."
+For instructions, explain what to do step by step.
+"""
 
-    elif any(word in message for word in ["bye", "goodbye", "الوداع"]):
-        return "Goodbye! See you again!"
+def get_client():
+    try:
+        key = st.secrets["OPENAI_API_KEY"]
+        return OpenAI(api_key=key)
+    except Exception:
+        st.error("API Key is missing. Check Streamlit Secrets.")
+        return None
 
-    elif "robot" in message:
-        return "I am your Beginner AI Robot. Tell me what you want me to do!"
 
-    else:
-        return "I am still learning. Please ask me in simple English or Urdu."
+def get_reply(client, messages, style):
+    instructions = SYSTEM_PROMPT + "\nAnswer style: " + style
+
+    response = client.responses.create(
+        model=MODEL,
+        instructions=instructions,
+        input=messages[-16:]
+    )
+
+    return response.output_text
 
 
 def show_chat():
-    st.header("💬 AI Robot Chat Assistant")
+    st.title("🤖 Beginner AI Robot")
+    st.caption("Your Smart AI Assistant")
 
-    if "chat_history" not in st.session_state:
-        st.session_state.chat_history = []
+    if "robot_messages" not in st.session_state:
+        st.session_state.robot_messages = []
 
-    message = st.chat_input("Write your message...")
+    col1, col2 = st.columns([3, 1])
 
-    if message:
-        reply = get_robot_reply(message)
+    with col1:
+        style = st.selectbox(
+            "Answer Style",
+            ["Detailed", "Short", "Easy Explanation"]
+        )
 
-        st.session_state.chat_history.append({
-            "user": message,
-            "robot": reply
+    with col2:
+        if st.button("Clear Chat"):
+            st.session_state.robot_messages = []
+            st.rerun()
+
+    for msg in st.session_state.robot_messages:
+        with st.chat_message(msg["role"]):
+            st.markdown(msg["content"])
+
+    question = st.chat_input("Ask me anything...")
+
+    if question:
+        st.session_state.robot_messages.append({
+            "role": "user",
+            "content": question
         })
 
-    for chat in st.session_state.chat_history:
-        st.write("👤 You:", chat["user"])
-        st.success("🤖 Robot: " + chat["robot"])
+        with st.chat_message("user"):
+            st.markdown(question)
 
-    if st.button("Clear Chat"):
-        st.session_state.chat_history = []
-        st.rerun()
+        client = get_client()
+
+        if client:
+            with st.chat_message("assistant"):
+                with st.spinner("Robot is thinking..."):
+                    try:
+                        answer = get_reply(
+                            client,
+                            st.session_state.robot_messages,
+                            style
+                        )
+
+                        if not answer:
+                            answer = "Sorry, I could not generate an answer."
+
+                        st.markdown(answer)
+
+                        st.session_state.robot_messages.append({
+                            "role": "assistant",
+                            "content": answer
+                        })
+
+                    except Exception as error:
+                        st.error("AI Error: " + str(error))
