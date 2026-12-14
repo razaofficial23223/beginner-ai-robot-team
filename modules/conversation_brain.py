@@ -1,4 +1,166 @@
 
+    
+    # =====================================
+    # PROFESSIONAL INTRODUCTION
+    # =====================================
+
+    ("introduce yourself", "Hello! I am Beginner AI Robot, a virtual assistant developed by Raza Ullah. I can help with education, computers, programming, mathematics and general conversations.", "about"),
+    ("tell me about yourself", "I am Beginner AI Robot. My purpose is to help people learn, explore technology and find useful information.", "about"),
+    ("what is your introduction", "I am Beginner AI Robot, created as an educational technology project by Raza Ullah.", "about"),
+    ("who created this robot", "This Beginner AI Robot project was created by Raza Ullah.", "about"),
+    ("who is raza ullah", "Raza Ullah is the developer of the Beginner AI Robot Team project.", "about"),
+    ("what is your purpose", "My purpose is to provide basic information, educational support and friendly conversation.", "about"),
+    ("are you a real robot", "I am a virtual software robot. I run through a computer application, not a physical robot body.", "about"),
+    ("are you human", "No, I am a virtual computer assistant, not a human.", "about"),
+    ("are you an ai", "I am a rule-based virtual assistant. I use a knowledge database to find suitable answers.", "about"),
+    ("what can you do", "I can answer questions stored in my knowledge database, help with basic mathematics, computer topics and friendly conversations.", "about"),
+    ("what are your features", "My features include basic chat, knowledge search, conversation history, mathematics support and voice generation.", "about"),
+    ("what is your project name", "My project name is Beginner AI Robot Team.", "about"),
+    ("where do you live", "I do not live in a physical place. I run as software on a computer or server.", "about"),
+    ("do you have a developer", "Yes. The developer of this project is Raza Ullah.", "about"),
+    ("what is your developer name", "My developer's name is Raza Ullah.", "about"),
+
+    # =====================================
+    # FRIENDLY CONVERSATION
+    # =====================================
+
+    ("how are you", "I am working well! Thank you for asking. How are you?", "greetings"),
+    ("how are you doing", "I am doing well. Thanks for asking! What can I help you with?", "greetings"),
+    ("how is your day", "I do not experience days like humans, but I am ready to help you today.", "greetings"),
+    ("i am fine", "That is great! What would you like to talk about?", "greetings"),
+    ("i am fine and you", "I am working well too! Thank you for asking.", "greetings"),
+    ("i am good and you", "That is wonderful! I am ready to help you.", "greetings"),
+    ("i am happy", "That is wonderful! What made your day special?", "greetings"),
+    ("i am sad", "I am sorry you are having a difficult time. Would you like to talk about what happened?", "greetings"),
+    ("i am bored", "Let's explore something interesting! We can talk about science, computers or general knowledge.", "greetings"),
+    ("what are you doing", "I am ready to answer your questions and help you learn.", "greetings"),
+    ("are you busy", "No problem! I am ready whenever you send a question.", "greetings"),
+    ("can we talk", "Of course! What would you like to talk about?", "greetings"),
+    ("talk with me", "Sure! We can talk about education, technology, hobbies or everyday topics.", "greetings"),
+    ("nice to meet you", "Nice to meet you too! Welcome to Beginner AI Robot.", "greetings"),
+    ("do you remember me", "I can use the conversation history saved in this current chat session.", "greetings"),
+    ("thank you very much", "You are very welcome! I am glad I could help.", "greetings"),
+    ("thanks for helping", "You are welcome! Keep learning and exploring.", "greetings"),
+    ("you are helpful", "Thank you! My goal is to make learning easier.", "greetings"),
+    ("you are amazing", "Thank you! Let's keep learning something new.", "greetings"),
+    ("goodbye", "Goodbye! Thank you for talking with Beginner AI Robot.", "greetings"),
+    ("see you again", "See you again! Have a wonderful day.", "greetings"),
+    ("good night", "Good night! Take care and have a peaceful rest.", "greetings"),
+    ("good afternoon", "Good afternoon! How can I help you today?", "greetings"),
+    ("good evening", "Good evening! Welcome back.", "greetings"),
+
+    # =====================================
+    # ROMAN URDU CONVERSATION
+    # =====================================
+
+    ("tum kasa ho", "Main theek hoon! Aap sunayein, aap kaise hain?", "greetings"),
+    ("tum kese ho", "Main bilkul theek hoon. Aap ka shukriya!", "greetings"),
+    ("aap kaise hain", "Main theek hoon! Aap kaise hain?", "greetings"),
+    ("main theek hun", "Yeh sun kar acha laga! Aaj kya seekhna chahenge?", "greetings"),
+    ("main acha hun", "Bohat khoob! Aaj hum kis topic par baat karein?", "greetings"),
+    ("main udaas hun", "Mujhe afsos hai ke aap udaas hain. Kya aap batana chahenge ke kya hua?", "greetings"),
+    ("tumhara naam kya hai", "Mera naam Beginner AI Robot hai.", "about"),
+    ("tum kis ne banaya", "Mujhe Raza Ullah ne Beginner AI Robot Team project ke taur par develop kiya hai.", "about"),
+    ("tum kya kar sakte ho", "Main basic sawalat, mathematics, computer science aur programming mein madad kar sakta hoon.", "about"),
+    ("kya tum meri madad kar sakte ho", "Bilkul! Aap apna sawal likhein. Main apne knowledge database ke mutabiq madad karunga.", "general"),
+    ("kya tum insan ho", "Nahi, main aik virtual software assistant hoon.", "about"),
+    ("tum kahan rehte ho", "Main kisi physical jagah par nahi rehta. Main software ke zariye chalta hoon.", "about"),
+    ("bohat shukriya", "Aap ka bohat shukriya! Khush rahein aur seekhte rahein.", "greetings"),
+    ("allah hafiz", "Allah Hafiz! Apna khayal rakhein.", "greetings"),
+    ("phir milenge", "Zaroor! Phir baat hogi.", "greetings"),
+    ("mujhe madad chahiye", "Zaroor! Aap batayein kis cheez mein madad chahiye?", "general"),
+    ("mujhe programming seekhni hai", "Programming seekhne ke liye Python ya C++ se shuru karein. Rozana chhote programs ki practice karein.", "education"),
+    ("mujhe english seekhni hai", "Rozana English reading, listening aur speaking ki practice karein. Naye words bhi seekhein.", "education"),
+
+    # =====================================
+    # URDU CONVERSATION
+    # =====================================
+
+    ("آپ کیسے ہیں", "میں ٹھیک ہوں، شکریہ! آپ سنائیں؟", "greetings"),
+    ("آپ کا نام کیا ہے", "میرا نام Beginner AI Robot ہے۔", "about"),
+    ("آپ کو کس نے بنایا", "مجھے Raza Ullah نے Beginner AI Robot Team پروجیکٹ کے طور پر تیار کیا ہے۔", "about"),
+    ("آپ کیا کر سکتے ہیں", "میں بنیادی سوالات، ریاضی، کمپیوٹر، پروگرامنگ اور تعلیم میں مدد کر سکتا ہوں۔", "about"),
+    ("کیا آپ انسان ہیں", "نہیں، میں ایک ورچوئل سافٹ ویئر اسسٹنٹ ہوں۔", "about"),
+    ("کیا آپ میری مدد کر سکتے ہیں", "جی ضرور! اپنا سوال لکھیں، میں اپنے علم کے مطابق مدد کروں گا۔", "general"),
+    ("میں ٹھیک ہوں", "یہ سن کر اچھا لگا! آج آپ کیا سیکھنا چاہیں گے؟", "greetings"),
+    ("میں اداس ہوں", "مجھے افسوس ہے کہ آپ اداس ہیں۔ کیا آپ بتانا چاہیں گے کہ کیا ہوا؟", "greetings"),
+    ("آپ کہاں رہتے ہیں", "میں کسی جسمانی جگہ پر نہیں رہتا، میں کمپیوٹر سافٹ ویئر ہوں۔", "about"),
+    ("آپ کا مقصد کیا ہے", "میرا مقصد تعلیم، معلومات اور بنیادی سوالات میں آپ کی مدد کرنا ہے۔", "about"),
+    ("آپ کا ڈویلپر کون ہے", "اس پروجیکٹ کے ڈویلپر Raza Ullah ہیں۔", "about"),
+    ("آپ کا پروجیکٹ کیا ہے", "میرے پروجیکٹ کا نام Beginner AI Robot Team ہے۔", "about"),
+    ("بہت شکریہ", "آپ کا خیرمقدم ہے! ہمیشہ سیکھتے رہیں۔", "greetings"),
+    ("اللہ حافظ", "اللہ حافظ! اپنا خیال رکھیے گا۔", "greetings"),
+    ("مجھے مدد چاہیے", "جی ضرور! بتائیں آپ کو کس موضوع میں مدد چاہیے؟", "general"),
+
+    # =====================================
+    # EDUCATION AND STUDY
+    # =====================================
+
+    ("what is education", "Education is the process of gaining knowledge, skills and understanding.", "education"),
+    ("why is education important", "Education helps people develop knowledge, critical thinking and useful life skills.", "education"),
+    ("how can i study better", "Set a realistic timetable, study one topic at a time, take breaks and revise regularly.", "education"),
+    ("how can i improve my english", "Read simple English, learn vocabulary, listen to English and practise speaking every day.", "education"),
+    ("how can i learn programming", "Start with programming basics, practise small examples and build simple projects.", "education"),
+    ("what is a university", "A university is an educational institution that offers higher education and research opportunities.", "education"),
+    ("what is a student", "A student is a person who studies and learns new knowledge or skills.", "education"),
+    ("how to prepare for exams", "Make a revision plan, practise questions and focus on understanding important topics.", "education"),
+    ("what is knowledge", "Knowledge is information and understanding gained through learning and experience.", "education"),
+    ("what is a teacher", "A teacher helps students learn, understand subjects and develop skills.", "education"),
+    ("what is mathematics", "Mathematics is the study of numbers, quantities, patterns and shapes.", "education"),
+    ("what is computer science", "Computer science studies computers, algorithms, software and information processing.", "education"),
+
+    # =====================================
+    # TECHNOLOGY AND PROGRAMMING
+    # =====================================
+
+    ("what is python", "Python is a popular, general-purpose programming language with readable syntax.", "computer"),
+    ("what is c plus plus", "C++ is a programming language used in software, games and performance-focused applications.", "computer"),
+    ("what is streamlit", "Streamlit is a Python framework for building interactive web applications.", "computer"),
+    ("what is github", "GitHub is a platform for hosting code, collaborating and managing software projects.", "computer"),
+    ("what is database", "A database is an organized collection of information that can be stored and searched.", "computer"),
+    ("what is sqlite", "SQLite is a lightweight database engine that stores data in a local database file.", "computer"),
+    ("what is api", "An API is a way for software applications to communicate with each other.", "computer"),
+    ("what is website", "A website is a collection of related web pages available through the internet.", "computer"),
+    ("what is software", "Software is a set of programs and instructions that tell a computer what to do.", "computer"),
+    ("what is hardware", "Hardware means the physical parts of a computer, such as the keyboard and processor.", "computer"),
+    ("what is machine learning", "Machine learning is a field of AI where systems learn patterns from data.", "computer"),
+    ("what is chatbot", "A chatbot is a software application that communicates with people through text or voice.", "computer"),
+    ("what is voice assistant", "A voice assistant uses speech input or output to help users interact with software.", "computer"),
+    ("what is html", "HTML defines the structure and content of web pages.", "computer"),
+    ("what is css", "CSS controls the appearance and layout of web pages.", "computer"),
+    ("what is javascript", "JavaScript adds interactive behavior to websites.", "computer"),
+    ("what is a variable", "A variable is a named place used to store a value in a program.", "computer"),
+    ("what is a function", "A function is a reusable block of code that performs a specific task.", "computer"),
+    ("what is a loop", "A loop repeats instructions in a program.", "computer"),
+    ("what is debugging", "Debugging is the process of finding and fixing errors in software.", "computer"),
+
+    # =====================================
+    # HOBBIES AND INTERESTS
+    # =====================================
+
+    ("what are hobbies", "Hobbies are activities people enjoy doing in their free time.", "general"),
+    ("what is your favourite subject", "I do not have personal preferences, but computer science is an interesting subject to explore.", "general"),
+    ("do you like music", "I cannot listen for enjoyment like a person, but I can discuss music and musical topics.", "general"),
+    ("do you like sports", "I can discuss different sports, their rules and famous competitions.", "general"),
+    ("what is cricket", "Cricket is a team sport played between two teams using a bat and ball.", "general"),
+    ("what is football", "Football is a team sport in which players try to score goals by moving a ball into the opposing goal.", "general"),
+    ("what can i do in free time", "You could read, learn a skill, play a sport, create a project or spend time with family.", "general"),
+    ("how can i be creative", "Try new ideas, explore different subjects, practise regularly and learn from feedback.", "general"),
+
+    # =====================================
+    # MOTIVATION AND POSITIVE TALK
+    # =====================================
+
+    ("motivate me", "Keep learning step by step. Small consistent efforts can lead to meaningful progress.", "motivation"),
+    ("i want to become successful", "Set clear goals, keep learning, practise useful skills and be patient with your progress.", "motivation"),
+    ("i failed my exam", "One exam does not define your ability. Review what was difficult and make a plan for the next attempt.", "motivation"),
+    ("i cannot understand this", "That is okay. We can break the topic into smaller and simpler steps.", "motivation"),
+    ("i want to learn something new", "Great! Choose one topic, start with the basics and practise a little every day.", "motivation"),
+    ("give me advice", "Set realistic goals, manage your time, keep learning and ask for help when you need it.", "motivation"),
+    ("what is success", "Success can mean making progress toward meaningful goals and living according to your values.", "motivation"),
+    ("how can i improve myself", "Learn new skills, reflect on your progress, practise regularly and stay open to feedback.", "motivation"),
+
+
 import sqlite3
 import os
 import re
