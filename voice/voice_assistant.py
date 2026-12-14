@@ -187,7 +187,6 @@ def initialize_database():
 def normalize_text(text):
 
     text = str(text).lower().strip()
-
     text = re.sub(r"[^\w\s]", " ", text)
     text = re.sub(r"\s+", " ", text)
 
@@ -245,6 +244,9 @@ def search_knowledge(question):
 
     normalized = normalize_text(question)
 
+    if not normalized:
+        return None
+
     with get_connection() as connection:
 
         rows = connection.execute("""
@@ -254,6 +256,8 @@ def search_knowledge(question):
 
     best_answer = None
     best_score = 0
+
+    input_words = set(normalized.split())
 
     for row in rows:
 
@@ -268,18 +272,14 @@ def search_knowledge(question):
             saved_question
         ).ratio()
 
-        input_words = set(normalized.split())
         saved_words = set(saved_question.split())
 
         if input_words and saved_words:
-
             overlap = len(input_words & saved_words) / max(
                 len(input_words),
                 len(saved_words)
             )
-
             score = max(similarity, overlap)
-
         else:
             score = similarity
 
@@ -355,7 +355,6 @@ def get_robot_response(question):
     if answer:
         return answer
 
-    # Friendly fallback
     return (
         "I am sorry, I do not have a reliable answer to this question "
         "in my current knowledge database. "
