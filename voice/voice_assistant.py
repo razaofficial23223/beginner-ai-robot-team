@@ -385,3 +385,15 @@ def get_knowledge_count():
 
 initialize_database()
 
+def show_voice():
+    import streamlit as st
+
+    st.header("🤖 AI Robot Voice Assistant")
+
+    question = st.text_input("اپنا سوال لکھیں:")
+
+    if st.button("Send"):
+        if question:
+            answer = get_robot_response(question)
+            st.write("Robot:", answer)
+
