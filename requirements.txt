@@ -5,3 +5,7 @@ gTTS
 streamlit
 matplotlib
 openai
+
+streamlit
+matplotlib
+gTTS
