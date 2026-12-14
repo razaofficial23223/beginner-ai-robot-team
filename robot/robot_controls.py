@@ -1,4 +1,3 @@
-
 import streamlit as st
 from modules.robot_brain import RobotBrain
 from robot.virtual_robot import VirtualRobot
@@ -45,3 +44,4 @@ def show_controls():
 
     st.subheader("Virtual Robot Animation")
     show_robot_animation(action)
+
