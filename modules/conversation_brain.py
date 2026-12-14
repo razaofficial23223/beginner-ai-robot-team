@@ -18,72 +18,15 @@ DATABASE = os.path.join(DATA_DIR, "robot_knowledge.db")
 
 
 # =====================================
-# STARTER KNOWLEDGE
+# STARTER KNOWLEDGE DATABASE
 # =====================================
 
-STARTER_DATA = [("how to study", "Make a simple timetable, study one topic at a time and revise regularly.", "education"),
+STARTER_DATA = [
 
-# Professional Robot Introduction
+    # =================================
+    # GREETINGS
+    # =================================
 
-("introduce yourself", """Hello! Welcome to Beginner AI Robot.
-
-My name is Beginner AI Robot. I am a virtual assistant developed by Raza Ullah. My purpose is to help people learn, explore technology, understand computers, improve their knowledge, and discover new ideas.
-
-I am designed as a beginner-friendly educational assistant. I communicate in simple English and Urdu.
-
-ABOUT MY DEVELOPER:
-I was developed by Raza Ullah, a Computer Science student interested in programming, artificial intelligence, software development, and modern technology.
-
-MY MAIN PURPOSE:
-My purpose is to make learning easier. I provide information about computers, programming, science, mathematics, education, technology, and general knowledge.
-
-MY FEATURES:
-1. General Knowledge.
-2. Computer Education.
-3. Programming Concepts.
-4. Science Education.
-5. Urdu and English Communication.
-6. Voice Assistant.
-7. Conversation History.
-8. SQLite Knowledge Database.
-9. Smart Question Matching.
-10. Streamlit Website Interface.
-
-MY TECHNOLOGY:
-My project uses Python, Streamlit, SQLite, and additional Python libraries.
-
-MY KNOWLEDGE SYSTEM:
-I use a predefined knowledge database. When someone asks a question, my program searches for a matching question and returns its saved answer.
-
-MY LIMITATIONS:
-I am an educational beginner-level virtual assistant, not a fully trained generative AI model. My knowledge depends on the information stored in my database.
-
-MY FUTURE GOALS:
-My project can be improved with a larger knowledge database, better language understanding, additional educational topics, and more voice features.
-
-MY MESSAGE:
-Learning technology begins with curiosity, creativity, and practice. Every programmer starts with small steps.
-
-Thank you for visiting Beginner AI Robot. I am here to support learning and make technology easier to understand.
-
-I am Beginner AI Robot, developed by Raza Ullah. Let's learn something new today!""", "about"),
-
-("tell me about yourself", "I am Beginner AI Robot, developed by Raza Ullah. I help with education, computers, programming, science, and technology.", "about"),
-
-("who developed you", "I was developed by Raza Ullah as an educational Python and Streamlit project.", "about"),
-
-("who is your developer", "My developer is Raza Ullah, a Computer Science student interested in programming and technology.", "about"),
-
-("what is your purpose", "My purpose is to help students learn about computers, programming, science, education, and technology.", "about"),
-
-("what can you do", "I can answer supported questions from my knowledge database and provide educational information.", "about"),
-
-("what are your features", "My features include a knowledge database, smart question matching, conversation history, a Streamlit interface, and a Voice Assistant.", "about"),
-
-("are you real ai", "I am a rule-based educational virtual assistant. I use a knowledge database and text matching rather than a fully trained generative AI model.", "about"),
-
-]
-    # Greetings
     ("hello", "Hello! Welcome. How can I help you?", "greetings"),
     ("hi", "Hi! How are you today?", "greetings"),
     ("how are you", "I am working perfectly. Thank you! How are you?", "greetings"),
@@ -93,8 +36,18 @@ I am Beginner AI Robot, developed by Raza Ullah. Let's learn something new today
     ("good night", "Good night! Have a peaceful sleep.", "greetings"),
     ("thank you", "You are welcome! I am always ready to help.", "greetings"),
     ("goodbye", "Goodbye! Have a great day.", "greetings"),
+    ("i am good", "That's great! What would you like to talk about?", "greetings"),
+    ("i am fine", "Glad to hear that! How can I help you?", "greetings"),
+    ("nice", "Thank you! It's nice talking with you.", "greetings"),
+    ("your name", "My name is Beginner AI Robot.", "greetings"),
+    ("i am good and you", "I am working perfectly. Thank you!", "greetings"),
+    ("can you help me", "Of course! Tell me what you need help with.", "greetings"),
+    ("how is your developer", "My developer created me to help people learn.", "about"),
 
-    # Roman Urdu
+    # =================================
+    # ROMAN URDU
+    # =================================
+
     ("salam", "Wa Alaikum Assalam! Aap kaise hain?", "greetings"),
     ("assalam o alaikum", "Wa Alaikum Assalam! Khush aamdeed.", "greetings"),
     ("tum kasa ho", "Main theek hoon! Aap sunayein, kaise hain?", "greetings"),
@@ -102,14 +55,100 @@ I am Beginner AI Robot, developed by Raza Ullah. Let's learn something new today
     ("shukriya", "Aap ka khair maqdam hai!", "greetings"),
     ("main theek hun", "Yeh sun kar acha laga! Aaj kya seekhna chahenge?", "greetings"),
 
-    # Urdu
+    # =================================
+    # URDU
+    # =================================
+
     ("السلام علیکم", "وعلیکم السلام! آپ کیسے ہیں؟", "greetings"),
     ("آپ کیسے ہیں", "میں ٹھیک ہوں، شکریہ! آپ سنائیں؟", "greetings"),
     ("آپ کا نام کیا ہے", "میرا نام Beginner AI Robot ہے۔", "greetings"),
     ("آپ کون ہیں", "میں Beginner AI Robot ہوں، آپ کا ورچوئل اسسٹنٹ۔", "greetings"),
     ("شکریہ", "آپ کا خیرمقدم ہے! میں مدد کے لیے حاضر ہوں۔", "greetings"),
 
-    # Computer
+    # =================================
+    # PROFESSIONAL ROBOT INTRODUCTION
+    # =================================
+
+    ("introduce yourself", """Hello! Welcome to Beginner AI Robot.
+
+My name is Beginner AI Robot. I am an educational virtual assistant developed by Raza Ullah.
+
+ABOUT MY DEVELOPER:
+
+I was developed by Raza Ullah, a Computer Science student interested in programming, artificial intelligence, software development, and modern technology.
+
+MY MAIN PURPOSE:
+
+My main purpose is to help students, beginners, and technology learners understand different subjects. I aim to make learning easier through simple explanations and educational information.
+
+MY MAIN FEATURES:
+
+1. General Knowledge: I can answer questions available in my knowledge database.
+
+2. Computer Education: I can explain computer hardware, software, operating systems, RAM, CPU, and databases.
+
+3. Programming: I can introduce Python, HTML, CSS, JavaScript, variables, functions, loops, and basic programming concepts.
+
+4. Science: I can explain basic scientific topics such as gravity, energy, electricity, water, and the solar system.
+
+5. Education: I can provide information about learning methods, study habits, and educational subjects.
+
+6. Urdu Communication: My knowledge database includes Urdu questions and answers.
+
+7. English Communication: I can respond to supported English questions.
+
+8. Voice Assistant: My project includes a voice feature that can convert supported text into speech.
+
+9. Conversation History: My chat system can save messages for a conversation session.
+
+10. Knowledge Database: I use SQLite to store questions, answers, and conversation history.
+
+11. Smart Question Matching: I use text similarity to recognize some differently written questions.
+
+12. User-Friendly Interface: My website uses Streamlit to provide an interactive interface.
+
+MY TECHNOLOGY:
+
+My project is developed mainly with Python. Streamlit is used for the website interface, SQLite is used for database storage, and additional Python libraries support different features.
+
+MY KNOWLEDGE SYSTEM:
+
+When a user asks a question, my program searches the knowledge database for a matching question. If a suitable answer is found, I display the saved answer. If the answer is not available, I inform the user.
+
+MY LIMITATIONS:
+
+I am a beginner-level, rule-based educational virtual assistant. I am not a fully trained generative AI model. I do not automatically know everything, and my answers depend on the information stored in my database.
+
+MY FUTURE GOALS:
+
+My project can be improved with more educational information, better language matching, additional voice features, improved conversation management, and new learning tools.
+
+MY MESSAGE:
+
+Technology is an important part of modern life. Learning programming requires patience, curiosity, creativity, and regular practice. Every successful project starts with a small idea.
+
+Thank you for visiting Beginner AI Robot.
+
+I am Beginner AI Robot, developed by Raza Ullah. Let's learn something new today!""", "about"),
+
+    ("tell me about yourself", "I am Beginner AI Robot, an educational virtual assistant developed by Raza Ullah. I help with supported questions about education, computers, programming, science, and technology.", "about"),
+
+    ("who developed you", "I was developed by Raza Ullah as an educational Python and Streamlit project.", "about"),
+
+    ("who is your developer", "My developer is Raza Ullah, a Computer Science student interested in programming and technology.", "about"),
+
+    ("what is your purpose", "My purpose is to help students learn about computers, programming, science, education, and technology.", "about"),
+
+    ("what can you do", "I can answer supported questions from my knowledge database and provide educational information.", "about"),
+
+    ("what are your features", "My features include a knowledge database, smart question matching, conversation history, a Streamlit interface, and a Voice Assistant.", "about"),
+
+    ("are you real ai", "I am a rule-based educational virtual assistant. I use a knowledge database and text matching rather than a fully trained generative AI model.", "about"),
+
+    # =================================
+    # COMPUTER
+    # =================================
+
     ("what is computer", "A computer is an electronic device that processes data.", "computer"),
     ("what is python", "Python is a popular programming language known for its simple syntax.", "computer"),
     ("what is programming", "Programming means writing instructions that tell a computer what to do.", "computer"),
@@ -127,7 +166,10 @@ I am Beginner AI Robot, developed by Raza Ullah. Let's learn something new today
     ("what is cpu", "The CPU processes instructions and performs calculations in a computer.", "computer"),
     ("what is internet", "The internet is a worldwide network connecting computers and devices.", "computer"),
 
-    # Science
+    # =================================
+    # SCIENCE
+    # =================================
+
     ("what is science", "Science is the systematic study of the natural world through observation and experiments.", "science"),
     ("what is gravity", "Gravity is the force of attraction between objects with mass.", "science"),
     ("what is water", "Water is a chemical compound made of hydrogen and oxygen: H2O.", "science"),
@@ -135,11 +177,15 @@ I am Beginner AI Robot, developed by Raza Ullah. Let's learn something new today
     ("what is energy", "Energy is the ability to do work or cause change.", "science"),
     ("what is electricity", "Electricity is associated with the presence and movement of electric charges.", "science"),
 
-    # Education
+    # =================================
+    # EDUCATION
+    # =================================
+
     ("what is education", "Education is the process of gaining knowledge, skills and understanding.", "education"),
     ("how to learn programming", "Start with basic concepts, practise small programs, and gradually build projects.", "education"),
     ("how to improve english", "Read simple English, learn new words, listen carefully and practise speaking every day.", "education"),
     ("how to study", "Make a simple timetable, study one topic at a time and revise regularly.", "education"),
+
 ]
 
 
@@ -198,22 +244,13 @@ def initialize_database():
 # TEXT NORMALIZATION
 # =====================================
 
-
-# =====================================
-# PROFESSIONAL TEXT NORMALIZATION
-# =====================================
-
 def normalize_text(text):
 
     text = str(text).lower().strip()
 
-    # Remove punctuation
     text = re.sub(r"[^\w\s]", " ", text)
-
-    # Remove extra spaces
     text = re.sub(r"\s+", " ", text)
 
-    # Normalize common Roman Urdu words
     replacements = {
         "kesa": "kaise",
         "kese": "kaise",
@@ -235,7 +272,6 @@ def normalize_text(text):
     return " ".join(words)
 
 
-
 # =====================================
 # ADD NEW KNOWLEDGE
 # =====================================
@@ -249,6 +285,7 @@ def add_knowledge(question, answer, category="general"):
         return False
 
     try:
+
         with get_connection() as conn:
 
             conn.execute("""
@@ -273,12 +310,7 @@ def add_knowledge(question, answer, category="general"):
 
 
 # =====================================
-# SEARCH KNOWLEDGE
-# =====================================
-
-
-# =====================================
-# PROFESSIONAL SMART QUESTION MATCHING
+# SMART QUESTION MATCHING
 # =====================================
 
 def search_knowledge(question, minimum_score=0.62):
@@ -305,20 +337,18 @@ def search_knowledge(question, minimum_score=0.62):
         saved = normalize_text(saved_question)
         saved_words = set(saved.split())
 
-        # Exact Question Matching
         if query == saved:
+
             return {
                 "answer": answer,
                 "category": category,
                 "score": 1.0
             }
 
-        # Text Similarity
         similarity = SequenceMatcher(
             None, query, saved
         ).ratio()
 
-        # Smart Word Matching
         overlap = 0
 
         for query_word in query_words:
@@ -343,7 +373,6 @@ def search_knowledge(question, minimum_score=0.62):
         else:
             word_score = 0
 
-        # Combined Matching Score
         score = (
             similarity * 0.60
             + word_score * 0.40
@@ -359,11 +388,11 @@ def search_knowledge(question, minimum_score=0.62):
                 "score": score
             }
 
-    # Minimum Confidence Check
     if best_score >= minimum_score:
         return best_answer
 
     return None
+
 
 # =====================================
 # CONVERSATION HISTORY
@@ -452,5 +481,8 @@ def get_knowledge_count():
     return result[0]
 
 
-# Initialize database when module loads
+# =====================================
+# INITIALIZE DATABASE
+# =====================================
+
 initialize_database()
