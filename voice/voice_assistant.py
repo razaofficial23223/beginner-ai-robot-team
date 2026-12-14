@@ -384,3 +384,4 @@ def get_knowledge_count():
 # ==========================================
 
 initialize_database()
+
