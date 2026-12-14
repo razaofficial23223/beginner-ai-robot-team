@@ -299,13 +299,42 @@ def initialize_database():
 # TEXT NORMALIZATION
 # =====================================
 
+
+# =====================================
+# PROFESSIONAL TEXT NORMALIZATION
+# =====================================
+
 def normalize_text(text):
 
-    text = text.lower().strip()
+    text = str(text).lower().strip()
+
+    # Remove punctuation
     text = re.sub(r"[^\w\s]", " ", text)
+
+    # Remove extra spaces
     text = re.sub(r"\s+", " ", text)
 
-    return text
+    # Normalize common Roman Urdu words
+    replacements = {
+        "kesa": "kaise",
+        "kese": "kaise",
+        "kaisa": "kaise",
+        "hun": "hoon",
+        "hu": "hoon",
+        "hn": "hoon",
+        "ap": "aap",
+        "tm": "tum"
+    }
+
+    words = text.split()
+
+    words = [
+        replacements.get(word, word)
+        for word in words
+    ]
+
+    return " ".join(words)
+
 
 
 # =====================================
@@ -348,7 +377,12 @@ def add_knowledge(question, answer, category="general"):
 # SEARCH KNOWLEDGE
 # =====================================
 
-def search_knowledge(question, minimum_score=0.55):
+
+# =====================================
+# PROFESSIONAL SMART QUESTION MATCHING
+# =====================================
+
+def search_knowledge(question, minimum_score=0.62):
 
     query = normalize_text(question)
 
@@ -372,6 +406,7 @@ def search_knowledge(question, minimum_score=0.55):
         saved = normalize_text(saved_question)
         saved_words = set(saved.split())
 
+        # Exact Question Matching
         if query == saved:
             return {
                 "answer": answer,
@@ -379,34 +414,57 @@ def search_knowledge(question, minimum_score=0.55):
                 "score": 1.0
             }
 
+        # Text Similarity
         similarity = SequenceMatcher(
             None, query, saved
         ).ratio()
 
+        # Smart Word Matching
+        overlap = 0
+
+        for query_word in query_words:
+
+            for saved_word in saved_words:
+
+                word_similarity = SequenceMatcher(
+                    None, query_word, saved_word
+                ).ratio()
+
+                if word_similarity >= 0.82:
+                    overlap += 1
+                    break
+
         if query_words and saved_words:
-            overlap = len(query_words & saved_words)
+
             word_score = overlap / max(
                 len(query_words),
                 len(saved_words)
             )
+
         else:
             word_score = 0
 
-        score = max(similarity, word_score)
+        # Combined Matching Score
+        score = (
+            similarity * 0.60
+            + word_score * 0.40
+        )
 
         if score > best_score:
+
             best_score = score
+
             best_answer = {
                 "answer": answer,
                 "category": category,
                 "score": score
             }
 
+    # Minimum Confidence Check
     if best_score >= minimum_score:
         return best_answer
 
     return None
-
 
 # =====================================
 # CONVERSATION HISTORY
